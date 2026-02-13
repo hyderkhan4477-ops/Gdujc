@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continue</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:Arial;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* IMAGE SCREEN */
+#mainPage{
+  position:fixed;
+  inset:0;
+}
+
+#mainPage img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* BUTTON */
+#continueBtn{
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 30px;
+  font-size:18px;
+  background:#ff3d00;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  z-index:5;
+}
+
+/* TIMER SCREEN */
+#timerPage{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+#timer{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+#nextBtn{
+  padding:10px 25px;
+  font-size:16px;
+  background:#2196f3;
+  border:none;
+  color:#fff;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="mainPage">
+  <img src="https://files.catbox.moe/agyhxo.jpg" id="clickArea">
+  <button id="continueBtn">Continue</button>
+</div>
+
+<div id="timerPage">
+  <div id="timer">1</div>
+  <button id="nextBtn">Next</button>
+</div>
+
+<script>
+
+let links = [
+"https://sandracismaboveaverage.com/t7f3ubxb?key=c9b5c7024ad355e42b38e8a934a0f9bc",
+"https://sandracismaboveaverage.com/wa8er380y?key=74d30733ed09bffe97eb951008eddc7e",
+"https://sandracismaboveaverage.com/wa8er380y?key=74d30733ed09bffe97eb951008eddc7e",
+"https://sandracismaboveaverage.com/eg8etfcaek?key=c9586323408eabf2e268fff1a27e0276",
+"https://sandracismaboveaverage.com/nbtqwqxi?key=09f7e5389bb20a09fc478d2c246e3fda",
+"https://sandracismaboveaverage.com/d88pemj4kd?key=c8a8795b08bcd86923f88a323d4f3b0f",
+"https://sandracismaboveaverage.com/mf4dgqqu?key=d12873f8327796b63dd2c3fa3bea822a",
+"https://sandracismaboveaverage.com/n3ubhecgb?key=b8434740eb1c7028a5e5412dd51b6bf1",
+"https://sandracismaboveaverage.com/ujcc3yd5?key=002c4e1ae8ca0edf8b1019b2e4b31d42",
+"https://sandracismaboveaverage.com/t7f3ubxb?key=c9b5c7024ad355e42b38e8a934a0f9bc"
+];
+
+let index = 0;
+let running = false;
+
+function startAd(){
+
+  if(running) return;
+  if(index >= links.length){
+    alert("All links completed");
+    return;
+  }
+
+  running = true;
+
+  window.open(links[index], "_blank");
+
+  document.getElementById("timerPage").style.display="flex";
+  document.getElementById("nextBtn").style.display="none";
+
+  let count = 1;
+  document.getElementById("timer").innerText = count;
+
+  let interval = setInterval(()=>{
+    count++;
+    document.getElementById("timer").innerText = count;
+
+    if(count > 10){
+      clearInterval(interval);
+      document.getElementById("nextBtn").style.display="block";
+      running = false;
+    }
+  },1000);
+}
+
+document.getElementById("clickArea").onclick = startAd;
+document.getElementById("continueBtn").onclick = startAd;
+
+document.getElementById("nextBtn").onclick = function(){
+  index++;
+  document.getElementById("timerPage").style.display="none";
+};
+</script>
+
+</body>
+</html>
